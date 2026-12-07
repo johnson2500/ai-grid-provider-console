@@ -109,6 +109,10 @@ console:
     # Required with url: absolute OSAC plugin URL after hub login (https://<osac-ui>/…).
     # Post-callback redirects are limited to this URL's host (open-redirect guard).
     returnDefault: ""
+  # hostAliases for the pod (e.g. map perses.<ns>.svc to a MetalLB VIP or bastion
+  # when the BFF is not on the hub cluster). Empty: none.
+  hostAliases: []
+
   # The Monitoring page's Perses (docs/bff.md, "The Perses relay"): its dashboard-*-admin
   # dashboards are the page's tabs. Empty url: Monitoring says it is not set up and names these.
   perses:
@@ -125,10 +129,19 @@ console:
     # PersesGlobalDatasources, and the global datasources must point only at the hub's own Thanos
     # and Loki.
     project: ""
+    # TLS server name override (PERSES_SERVER_NAME). Use when the URL host is an IP or
+    # bastion name but the Perses serving cert is issued for perses.<ns>.svc.
+    serverName: ""
     # The CA that verifies the server's certificate. The default is OpenShift's service CA, which
     # every pod gets next to its ServiceAccount token and which issues the Cluster Observability
-    # Operator's Perses certificate. Empty: the system roots.
+    # Operator's Perses certificate. Empty: the system roots. When caBundleConfigMapName is set,
+    # point caFile at the mount path below (default /etc/ai-grid/hub-perses-ca/ca.crt).
     caFile: /var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt
+    # Optional ConfigMap with the hub Perses / service CA for a remote (off-hub) BFF.
+    caBundleConfigMapName: ""
+    caBundleKey: ca.crt
+    # Mount path for caBundleConfigMapName (directory; file name follows caBundleKey).
+    caBundleMountPath: /etc/ai-grid/hub-perses-ca
   # The Deploy model wizard (README.md, "Model hardware").
   models:
     # The wizard's Hardware choices, the first one selected. Selecting one fills in the model's

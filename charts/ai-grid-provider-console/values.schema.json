@@ -133,6 +133,23 @@
           "type": "string",
           "enum": ["debug", "info", "warn", "error", "DEBUG", "INFO", "WARN", "ERROR"]
         },
+        "hostAliases": {
+          "description": "Pod hostAliases (e.g. Perses Service DNS to a reachable VIP).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ip", "hostnames"],
+            "properties": {
+              "ip": { "type": "string", "minLength": 1 },
+              "hostnames": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        },
         "perses": {
           "description": "The Monitoring page's Perses server.",
           "type": "object",
@@ -140,7 +157,11 @@
           "properties": {
             "url": { "type": "string" },
             "project": { "type": "string" },
-            "caFile": { "type": "string" }
+            "serverName": { "type": "string" },
+            "caFile": { "type": "string" },
+            "caBundleConfigMapName": { "type": "string" },
+            "caBundleKey": { "type": "string" },
+            "caBundleMountPath": { "type": "string" }
           }
         },
         "models": {
